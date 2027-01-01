@@ -1,10 +1,10 @@
 # IoanCVApp
 
-Personal CV and portfolio website. The backend foundation is implemented; the frontend and hosting are planned.
+Personal CV and portfolio website. The backend and frontend foundations are implemented; portfolio pages, admin UI, and hosting are planned.
 
 - **Backend:** ASP.NET Core 9, with Domain, Application, and Infrastructure projects
 - **Persistence:** Entity Framework Core 9 with SQLite
-- **Planned frontend:** React
+- **Frontend:** React 18, TypeScript, Vite, React Router, and Tailwind CSS
 - **Planned hosting:** Azure free tier
 
 ## Repository structure
@@ -17,6 +17,7 @@ Personal CV and portfolio website. The backend foundation is implemented; the fr
 .claude/commands/  Claude workflow commands
 .claude/skills/    Claude skills
 backend/           .NET solution, source projects, and tests
+frontend/          React application, typed API client, and frontend tests
 mcp.json           MCP server configuration (contains no credentials)
 ```
 
@@ -33,6 +34,25 @@ tests/IoanCvApp.Api.Tests    xUnit API and persistence integration tests
 ## Requirements
 
 - .NET 9 SDK. The repository's `global.json` selects SDK 9.0.203 and allows compatible later feature-band versions.
+- Node.js 22.14 or later and npm, for the frontend.
+
+## Run and test the frontend
+
+From the repository root, copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_API_BASE_URL` to the API's public URL. Vite embeds `VITE_` variables in the browser bundle: never put credentials or other secrets in them.
+
+From `frontend/`:
+
+```sh
+npm ci
+npm run dev
+npm run typecheck
+npm run test -- --run
+npm run build
+```
+
+The development server normally runs at `http://localhost:5173`. Configure the backend's `Cors:AllowedOrigins:0` to match that exact origin, as shown below, and run the backend separately. The API URL in the example is `http://localhost:5106`. If Vite selects another port, update the configured CORS origin.
+
+The About (`/`), Experience (`/experience`), Projects (`/projects`), login (`/login`), and admin (`/admin`) routes are placeholders. The admin route is not yet protected; authentication and content management are planned in later stories. The typed API client provides public reads and login requests with explicit failure information; it does not persist credentials or tokens.
 
 ## Run and test the backend
 

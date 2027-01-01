@@ -25,6 +25,7 @@ npm-debug.log*
 # Local secrets
 .env
 .env.*
+!frontend/.env.example
 appsettings.Development.json
 appsettings.Local.json
 secrets.json
